@@ -1564,7 +1564,7 @@ async function renderRiepilogo() {
   if (RIEP.mese == null || (RIEP.mese && !mesi.includes(RIEP.mese))) RIEP.mese = mesi[0] || '';
   const selMese = `<select id="r-mese">${mesi.map(m => `<option value="${m}"${m === RIEP.mese ? ' selected' : ''}>${meseLabel(m)}</option>`).join('')}<option value=""${RIEP.mese === '' ? ' selected' : ''}>Tutti i mesi</option></select>`;
   v.innerHTML = `<div class="page-title"><h2>Riepilogo</h2></div>
-    <div class="subtabs"><button data-sub="righe" class="${RIEP.sub === 'righe' ? 'on' : ''}">Righe per lavorazione</button><button data-sub="cerca" class="${RIEP.sub === 'cerca' ? 'on' : ''}">Cerca lotto / matricola</button><button data-sub="mensile" class="${RIEP.sub === 'mensile' ? 'on' : ''}">Riepilogo mensile e prospetti P1 / G1</button></div>
+    <div class="subtabs"><button data-sub="righe" class="${RIEP.sub === 'righe' ? 'on' : ''}">Righe per lavorazione</button><button data-sub="cerca" class="${RIEP.sub === 'cerca' ? 'on' : ''}">Cerca lotto / matricola</button></div>
     <div id="r-body"></div>`;
   v.querySelector('.subtabs').addEventListener('click', e => { const b = e.target.closest('[data-sub]'); if (b) { RIEP.sub = b.dataset.sub; renderRiepilogo(); } });
   const body = $('r-body');
